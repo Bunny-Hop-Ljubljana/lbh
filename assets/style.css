@@ -85,7 +85,6 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .brand img { width: 42px; height: 42px; border-radius: 50%; }
 .nav-links { display: flex; align-items: center; gap: 26px; }
 .nav-links a:not(.btn) { color: var(--text); font-weight: 600; text-decoration: none; }
-.nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { color: var(--green); }
 .menu-btn { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(29, 42, 25, .16); background: none; cursor: pointer; place-items: center; }
 .menu-btn svg { width: 20px; height: 20px; }
 .brand, .nav-links a, .btn { white-space: nowrap; }
@@ -279,3 +278,42 @@ figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); }
 .form-band > div { flex: 1 1 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .form-band h2 { color: var(--green-900); }
 .form-band .countdown { align-items: flex-start; }
+
+/* Current page: the registration link in the nav is a button, so mark it with a ring */
+.nav-links .btn[aria-current="page"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--green-800); }
+.footer-inner a[aria-current="page"] { color: var(--lime-300); }
+
+/* Sub-page rich text: headings, paragraphs, lists, images, quotes */
+.prose { max-width: 780px; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 56px 0 16px; }
+.prose h3 { font-size: 22px; color: var(--green-800); margin: 32px 0 8px; }
+.prose strong { color: var(--green-800); }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 1.4em; }
+.prose li { margin: 6px 0; padding-left: 4px; }
+.prose li::marker { color: var(--green); font-weight: 800; }
+.prose figure { margin: 32px 0; }
+.prose figure img { width: 100%; border-radius: 32px; box-shadow: var(--shadow); }
+.prose blockquote { margin: 24px 0; padding: 16px 24px; border-radius: 24px; background: var(--lime-200); color: var(--green-900); font-weight: 600; }
+.prose blockquote p { margin: 0; }
+.prose .info { margin: 24px 0; }
+.page section + section { margin-top: clamp(56px, 7vw, 88px); }
+.page section > h2 { margin-bottom: 20px; }
+.level-dot { color: var(--green-900); }
+
+/* Levels: stacked text with the level symbol on the left */
+.levels { display: flex; flex-direction: column; gap: 28px; max-width: 780px; margin-top: 8px; }
+.level { display: grid; grid-template-columns: 44px 1fr; column-gap: 18px; }
+.level .dot { grid-row: 1 / span 3; align-self: center; }
+.level h3 { margin: 0 0 6px; font-size: 22px; color: var(--green-800); }
+.level p { margin: 0 0 6px; }
+
+/* Masterclasses (2 side by side) and parties (stacked), plain text */
+.masterclasses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px clamp(32px, 5vw, 64px); max-width: 980px; margin-top: 8px; }
+.masterclass { display: flex; flex-direction: column; align-items: flex-start; }
+.masterclass h3, .party-item h3 { margin: 0 0 6px; font-size: 22px; color: var(--green-800); }
+.masterclass p { margin: 0 0 12px; }
+.level-tag { margin-top: auto; padding: 4px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--green-900); }
+.parties { display: flex; flex-direction: column; gap: 24px; max-width: 780px; margin-top: 8px; }
+.party-meta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-weight: 600; color: var(--muted); }
+.party-meta span + span::before { content: "/"; margin-right: 20px; color: var(--green-400); }
