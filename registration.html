@@ -13,10 +13,12 @@
     <a class="brand" href="index.html"><img src="assets/img/bunny-transparent.png" alt="">Ljubljana Bunny Hop</a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"><path d="M4 12h16M4 6h16M4 18h16"></path></svg></button>
     <div class="nav-links">
+      <!-- Same menu on every page. Current page: add aria-current="page" to its link.
+           Page not ready yet: <span class="soon">Venue</span>. When it is ready: <a href="venue.html">Venue</a> -->
+      <a href="index.html">Home</a>
       <a href="index.html#lineup">Line-up</a>
-      <a href="#" style="opacity: 0.5">Schedule</a>
-      <a href="#" style="opacity: 0.5">Venue</a>
-      <!-- Current page is marked with aria-current="page" -->
+      <a href="schedule.html">Schedule</a>
+      <span class="soon">Venue</span>
       <a class="btn btn-green" href="registration.html" aria-current="page">Prices &amp; registration</a>
     </div>
   </nav>
@@ -168,7 +170,7 @@
     </div>
     <div>
       <span class="footer-title">Information</span>
-      <a href="#">Schedule</a>
+      <a href="schedule.html">Schedule</a>
       <a href="#">Venue</a>
       <a href="registration.html" aria-current="page">Prices &amp; registration</a>
     </div>

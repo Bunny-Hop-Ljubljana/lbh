@@ -84,16 +84,22 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-weight: 800; font-size: 19px; color: var(--green-900); text-decoration: none; }
 .brand img { width: 42px; height: 42px; border-radius: 50%; }
 .nav-links { display: flex; align-items: center; gap: 26px; }
-.nav-links a:not(.btn) { color: var(--text); font-weight: 600; text-decoration: none; }
+.nav-links a:not(.btn), .nav-links .soon { color: var(--text); font-weight: 600; text-decoration: none; }
+.nav-links a:not(.btn):hover { color: var(--green); }
+/* Page that is not ready yet */
+.nav-links .soon { color: var(--muted); opacity: .65; cursor: default; }
+/* Current page: underline for links, ring for the button */
+.nav-links .btn[aria-current="page"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--green-800); }
+.nav-links a[aria-current="page"]:not(.btn) { color: var(--green-700); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
 .menu-btn { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(29, 42, 25, .16); background: none; cursor: pointer; place-items: center; }
 .menu-btn svg { width: 20px; height: 20px; }
-.brand, .nav-links a, .btn { white-space: nowrap; }
+.brand, .nav-links a, .nav-links .soon, .btn { white-space: nowrap; }
 @media (max-width: 1060px) {
   .menu-btn { display: grid; }
   .nav { flex-wrap: wrap; }
   .nav-links { display: none; width: 100%; flex-direction: column; align-items: flex-start; gap: 4px; padding: 4px 6px 20px; }
   .nav.open .nav-links { display: flex; }
-  .nav-links a:not(.btn) { font-size: 24px; font-weight: 800; padding: 6px 0; }
+  .nav-links a:not(.btn), .nav-links .soon { font-size: 24px; font-weight: 800; padding: 6px 0; }
   .nav-links .btn { margin-top: 10px; }
 }
 
@@ -279,8 +285,7 @@ figcaption { margin-top: 8px; font-size: 12px; color: var(--muted); }
 .form-band h2 { color: var(--green-900); }
 .form-band .countdown { align-items: flex-start; }
 
-/* Current page: the registration link in the nav is a button, so mark it with a ring */
-.nav-links .btn[aria-current="page"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--green-800); }
+/* Current page in the footer (the header menu is styled under "Header") */
 .footer-inner a[aria-current="page"] { color: var(--lime-300); }
 
 /* Sub-page rich text: headings, paragraphs, lists, images, quotes */

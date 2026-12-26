@@ -20,10 +20,11 @@ document.querySelectorAll('.countdown[data-target]').forEach(function (el) {
   setInterval(tick, 1000);
 });
 
-// Schedule level filter
+// Schedule level filter (clicking the selected level again goes back to "All levels")
 document.querySelectorAll('.filters button').forEach(function (btn, _, all) {
   btn.addEventListener('click', function () {
-    all.forEach(function (b) { b.setAttribute('aria-pressed', b === btn); });
-    document.querySelector('.days').dataset.level = btn.dataset.level;
+    var selected = btn.getAttribute('aria-pressed') === 'true' ? all[0] : btn; // all[0] = "All levels"
+    all.forEach(function (b) { b.setAttribute('aria-pressed', b === selected); });
+    document.querySelector('.days').dataset.level = selected.dataset.level;
   });
 });
